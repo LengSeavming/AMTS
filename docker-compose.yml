@@ -1,0 +1,87 @@
+version: "3.8"
+services:
+  #===================================>> Database
+  postgres:
+    image: postgres:17
+    container_name: amt-db-v1
+    restart: unless-stopped
+    tty: true
+    ports:
+      - "8201:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: pw@2024
+      POSTGRES_DB: amt
+    volumes:
+      - ./db:/var/lib/postgresql/data
+    networks:
+      - amt
+    # ===============================>> pgAdmin
+  # db-tool:
+  #   image: dpage/pgadmin4
+  #   container_name: amt-pgadmin-v1
+  #   restart: always
+  #   ports:
+  #     - "8202:80"
+  #   environment:
+  #     PGADMIN_DEFAULT_EMAIL: postgres@camcyber.com
+  #     PGADMIN_DEFAULT_PASSWORD: pw@2024
+  #   volumes:
+  #     - ./pgadmin:/var/lib/pgadmin
+  #   networks:
+  #     - amt
+  #==============================================>> API
+  # api:
+  #   container_name: amt-api-v1
+  #   restart: unless-stopped
+  #   # tty: 'true'
+  #   build:
+  #     context: ./api/.
+  #     dockerfile: Dockerfile
+  #   # command: nest start
+  #   ports:
+  #     - "8203:1000"
+  #   environment:
+  #     APP: amt
+
+  #     #==========================>> DB Config
+  #     DB_CONNECTION: postgres
+  #     DB_HOST: postgres
+  #     DB_PORT: 5432
+  #     DB_USERNAME: postgres
+  #     DB_PASSWORD: pw@2024
+  #     DB_DATABASE: amt
+
+  #     #==========================>> JWT
+  #     JWT_SECRET: "havsbdbfhvahksdblfjbh"
+  #     JWT_EXPIRES: "1w"
+
+  #     #==========================>> File
+  #     FILE_BASE_URL: https://file-v4-api.uat.camcyber.com
+  #     FILE_KEY: QU1UOmFtdEAjJDExMg==
+  #     FILE_USERNAME: AMT
+  #     FILE_PASSWORD: amt@#$112
+
+  #     #==========================>> Js report
+  #     JS_BASE_URL: https://amt-report.uat.camcyber.com
+  #     JS_USERNAME: admin
+  #     JS_PASSWORD: amt@2024
+
+  #   volumes:
+  #     - ./api/src:/myapp/src
+  #   networks:
+  #     - amt
+
+  #==============================================>> WEb
+  # web:
+  #     container_name: amt-web-v1
+  #     build:
+  #         context: ./web/.
+  #         dockerfile: Dockerfile
+  #     ports:
+  #         - "8204:80"
+  #     networks:
+  #         - amt
+
+networks:
+  amt:
